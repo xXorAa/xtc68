@@ -1,7 +1,5 @@
-
 xtc68
 =====
-**Migrated to [CODEBERG](https://codeberg.org/stronnag/xtc68)**
 
 Cross compiler for QDOS C68 on POSIX platforms (and Windows).
 
