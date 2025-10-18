@@ -9,7 +9,7 @@ As of 2021-08-24, the codebase is 64bit clean. There is no longer any requiremen
 
 ## Installation
 
-You can either install a [binary distribution](https://github.com/stronnag/xtc68/releases) for Linux, MacOS, Windows or [build from source](#building). For platforms where there is no binary distribution, [build from source](#building) in required. Such platforms are:
+You can either install a [binary distribution](https://codeberg.org/stronnag/xtc68/releases) for Linux, MacOS, Windows or [build from source](#building). For platforms where there is no binary distribution, [build from source](#building) in required. Such platforms are:
 
 * Anything other than x86_64 (amd64) with Linux, MacOS and Windows.
 
