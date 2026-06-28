@@ -86,7 +86,7 @@ char *fname;
 
 int strpos(const char *s, int c)
 {
-  char *reply;
+  const char *reply;
 
   if ((reply = strchr(s, c)) == NULL) {
     return -1;

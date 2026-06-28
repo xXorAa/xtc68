@@ -42,7 +42,7 @@ static int level = 0;
 
 /*********************************************** Static Function Definitions */
 
-static EXPR *constexpr P_((TYP *));
+static EXPR *constexpr_eval P_((TYP *));
 static SIZE initarray P_((TYP *, BOOL));
 static SIZE initbitfield P_((TYP *));
 static SIZE initchar P_((TYP *));
@@ -656,7 +656,7 @@ static SIZE initbitfield P1(TYP *, tp) {
 #ifdef CPU_DEFINED
   was_bitfield = TRUE;
 #endif /* CPU_DEFINED */
-  if ((ep = constexpr(tp)) == NIL_EXPR) {
+  if ((ep = constexpr_eval(tp)) == NIL_EXPR) {
     return 0L;
   }
   val = ep->v.u & bitmask(bitfield_width(tp));
@@ -667,7 +667,7 @@ static SIZE initbitfield P1(TYP *, tp) {
 static SIZE initchar P1(TYP *, tp) {
   EXPR *ep;
 
-  if ((ep = constexpr(tp)) == NIL_EXPR) {
+  if ((ep = constexpr_eval(tp)) == NIL_EXPR) {
     return 0L;
   }
 #ifdef CPU_DEFINED
@@ -679,7 +679,7 @@ static SIZE initchar P1(TYP *, tp) {
 static SIZE initshort P1(TYP *, tp) {
   EXPR *ep;
 
-  if ((ep = constexpr(tp)) == NIL_EXPR) {
+  if ((ep = constexpr_eval(tp)) == NIL_EXPR) {
     return 0L;
   }
 #ifdef CPU_DEFINED
@@ -691,7 +691,7 @@ static SIZE initshort P1(TYP *, tp) {
 static SIZE initlong P1(TYP *, tp) {
   EXPR *ep;
 
-  if ((ep = constexpr(tp)) == NIL_EXPR) {
+  if ((ep = constexpr_eval(tp)) == NIL_EXPR) {
     return 0L;
   }
 #ifdef CPU_DEFINED
@@ -737,7 +737,7 @@ static SIZE initlongdouble P1(TYP *, tp) {
 static SIZE initpointer P1(TYP *, tp) {
   EXPR *ep;
 
-  if ((ep = constexpr(tp)) == NIL_EXPR) {
+  if ((ep = constexpr_eval(tp)) == NIL_EXPR) {
     return 0L;
   }
 #ifdef CPU_DEFINED
@@ -746,7 +746,7 @@ static SIZE initpointer P1(TYP *, tp) {
   return tp->size;
 }
 
-static EXPR *constexpr P1(TYP *, tp) {
+static EXPR *constexpr_eval P1(TYP *, tp) {
   EXPR *ep = exprnc();
 
 #ifndef SYNTAX_CORRECT

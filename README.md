@@ -97,6 +97,17 @@ sudo ./sdk-install.sh
 
 Note `sudo` is required for a non-root user to install to `/usr/local`.
 
+### Note for building on Debian/Ubuntu
+
+Debian/Ubuntu add `-D_FORTIFY_SOURCE=2` to `CFLAGS` by default, which enforces
+warnings on write/read return values. This causes the build to fail.
+
+To fix this, at meson setup time, add `-U_FORTIFY_SOURCE` to `CFLAGS`. For example:
+
+```
+CFLAGS="-U_FORTIFY_SOURCE" meson setup build --prefix=~/.local --strip
+```
+
 ### Cross compiling
 
 The `cross/mkcross.sh` script supports cross-compilation hosted on Linux for MacOS and Windows (as well as generating the Linux archive). Note that the MacOS recipe has a dependency on a local path for the MacOS cross-compiler).
