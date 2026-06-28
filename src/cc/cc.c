@@ -283,10 +283,9 @@ struct OPTIONS *what_opt(char *opt)
  *----------------------------------------------------------------------*/
 {
   struct OPTIONS *ptr;
-  int i;
 
   DBG(("WHAT_OPT", 0x18, "Enter: opt='%s'", opt));
-  for (i = 0, ptr = &options[0]; ptr->identifier != NULL; ptr++, i++) {
+  for (ptr = &options[0]; ptr->identifier != NULL; ptr++) {
     DBG(("WHAT_OPT", 0x18, "comparing '%s' with '%s'", opt, ptr->identifier));
     if (!strncmp(opt, ptr->identifier, strlen(ptr->identifier))) {
       DBG(("WHAT_OPT", 0x18, "Exit %p", ptr));

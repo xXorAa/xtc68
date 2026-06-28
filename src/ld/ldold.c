@@ -1170,7 +1170,7 @@ void init_mem(void) {
 }
 #if defined(XTC68)
 int strfnd(const char *tofind, const char *tosearch) {
-  char *p;
+  const char *p;
   p = strstr(tosearch, tofind);
   if (p == NULL) {
     return -1;
