@@ -35,6 +35,9 @@ static int lab_no = 101;
 #endif
 
 int getnext(void) {
+  if (sroff_output)
+    return fgetc(yyin);
+
   static char buf[80];
   static int cnt = 0, size = 0;
   static char last = '\n';
@@ -64,6 +67,11 @@ int getnext(void) {
     }
   } while (!buf[cnt]);
   return last = buf[cnt++];
+}
+
+void reset_sroff_input(FILE *input) {
+  yyin = input;
+  ateof = lastc = 0;
 }
 
 int yygetc(void) {
@@ -175,6 +183,8 @@ int yylex(void) {
                 yywidth = rp->value;
             }
 #endif
+            free(tnm);
+            free(nm);
             return rp->token;
           } else if (d < 0) {
             hi = i - 1;
@@ -203,6 +213,8 @@ int yylex(void) {
           sp->inst = ip;
           sp->misc = misc;
           yylval.stmt = sp;
+          free(tnm);
+          free(nm);
           return INSTR;
         }
       }

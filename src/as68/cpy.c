@@ -165,6 +165,17 @@ VOID translate(unsigned short seg, int null) {
 #ifdef USE_LINE
     cline = code->line;
 #endif
+    if (sroff_output) {
+      unsigned long value = code->value.value;
+      if (code->action == GENPCREL)
+        value -= dot.value + 2;
+      if (code->action == GENSTMT)
+        dot.value = newdot;
+      for (int bits = code->nbits; bits > 0; bits -= 8)
+        if (fputc((value >> (bits - 8)) & 255, sroff_output) == EOF)
+          error(0, "trouble writing binary file");
+      continue;
+    }
     orval = rval;
     rval = R_ABS;
     if (code->action == GENSTMT)

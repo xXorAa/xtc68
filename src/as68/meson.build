@@ -1,5 +1,5 @@
 as68_src = files('cbuf.c', 'cpy.c', 'gen.c', 'hdr.c', 'lex.c',
-		 'main.c', 'ops.c', 'opt.c', 'parse.c', 'pass.c',
+		 'main.c', 'ops.c', 'opt.c', 'parse.c', 'pass.c', 'sroff.c',
 		 'scan.c', 'sym.c', 'cross.c', 'jas.h', 'opcodes.h',
 		 'parse.h', 'proto.h', 'scan.h')
 

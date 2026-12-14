@@ -18,6 +18,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* Non-NULL while encoding a lowered instruction stream for SROFF. */
+extern FILE *sroff_output;
+
 typedef struct _sym {
   struct _sym *next;
   union {

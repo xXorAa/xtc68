@@ -139,3 +139,13 @@ The `cross/mkcross.sh` script supports cross-compilation hosted on Linux for Mac
   ```
 
 Now you can easily use GNU Make to build your QDOS project.
+
+## SROFF output
+
+AS68's `--sroff` option assembles one AS68-syntax source file into a relocatable
+SROFF object. It supports sections, comments, data declarations and relative
+references used by the libc modules.
+
+```sh
+as68 --sroff sprite.s -o sprite.o
+```

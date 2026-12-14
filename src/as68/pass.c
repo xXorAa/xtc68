@@ -72,6 +72,14 @@ void aspass1(void) {
   if (Optimize)
     do_opt();
 
+  if (sroff_output) {
+    bufhead();
+    dot.value = newdot = 0;
+    translate(TXT, 0);
+    clear_text_buffer();
+    return;
+  }
+
   txtsize = dottxt;
   if ((uptxt = txtsize % SCTALIGN) != 0)
     txtsize += (uptxt = SCTALIGN - uptxt);

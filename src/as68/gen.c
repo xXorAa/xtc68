@@ -149,6 +149,7 @@ VOID geninst(STMT *sp)
   extern long newdot;
   extern int Optimize;
 
+
   findinst(sp);
   eff[0] = eff[1] = (OPERAND *)NULL;
 
@@ -214,6 +215,11 @@ VOID geninst(STMT *sp)
       }
 
       switch (*cp) {
+      case 'p':
+      case 'P':
+        eff[which] = op;
+        /* Fall through to encode the address register. */
+      case 'R':
       case 'r':
         fill = (fill << 3) | (op->reg & 0x7);
         nbits += 3;
@@ -267,7 +273,7 @@ VOID geninst(STMT *sp)
         }
         break;
       case 'd':
-        if (!Optimize) {
+        if ((!Optimize && !sroff_output) || (sroff_output && !(sp->misc & S_B))) {
           fill <<= 8;
           nbits += 8;
           if (nbits % 8)
@@ -289,7 +295,8 @@ VOID geninst(STMT *sp)
         fill = 0L;
 
         generate(8, GENPCREL, op->expr.value, op->expr.psym);
-        add_brnch(cbp, newdot);
+        if (!sroff_output)
+          add_brnch(cbp, newdot);
         break;
       case 'D':
         if (nbits % 8)

@@ -80,4 +80,10 @@ extern VOID setindex(SYM *);
 extern VOID symindex(void);
 extern VOID fixsymval(long, long, unsigned short);
 
+extern int sroff_main(int, char **);
+extern void sroff_position(int, long);
+extern void sroff_diagnostic(int);
+extern void reset_sroff_input(FILE *);
+extern void clear_text_buffer(void);
+
 #endif

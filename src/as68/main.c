@@ -46,6 +46,7 @@ char *ofile = NULL;
 char *ifile = NULL;
 
 int Optimize = 1;
+FILE *sroff_output;
 int Lflag = 0;
 int flag8 = 0;
 extern FILE *yyin;
@@ -67,7 +68,9 @@ void warn(int n, char *s)
 #else
   fprintf(stderr, "jas: ");
 #endif
-  if (n)
+  if (sroff_output && n)
+    sroff_diagnostic(n);
+  else if (n)
     fprintf(stderr, "line %d: ", n);
   fprintf(stderr, "( %s )\n", s);
   sawerror = 1;
@@ -80,9 +83,13 @@ void error(int n, char *s)
 
 int main(int argc, char *argv[]) {
   if (setjmp(err_buf)) {
-    unlink(ofile);
+    if (ofile)
+      unlink(ofile);
     exit(1);
   }
+
+  if (argc > 1 && !strcmp(argv[1], "--sroff"))
+    return sroff_main(argc - 1, argv + 1);
 
   setflags(argc, argv);
 
@@ -193,7 +200,7 @@ void setflags(int ac, char **av)
     errflag = 1;
 
   if (errflag) {
-    fprintf(stderr, "usage: as68 [-N] source [-o object]\n");
+    fprintf(stderr, "usage: as68 [-N] source [-o object]\n       as68 --sroff source -o object\n");
     exit(1);
   }
 
@@ -216,7 +223,7 @@ void setflags(int ac, char **av)
     if (op[-2] == 's' && op[-3] == '.') {
       op[-2] = 'o';
     } else {
-      fprintf(stderr, "usage: as68 [-N] source [-o object]\n");
+      fprintf(stderr, "usage: as68 [-N] source [-o object]\n       as68 --sroff source -o object\n");
       exit(1);
     }
     ofile = strdup(buf);

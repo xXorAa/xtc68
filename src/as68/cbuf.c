@@ -30,6 +30,11 @@ void bufhead(void) {
     datptr->inx = 0;
 }
 
+void clear_text_buffer(void) {
+  /* translate has consumed and freed the text blocks. */
+  t_head = txtptr = NULL;
+}
+
 CBUF *cget(unsigned short seg) {
   register CLIST *xc, *oxc;
 

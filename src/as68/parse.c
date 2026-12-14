@@ -43,7 +43,12 @@ VOID Ystatement(void);
 VOID Yerror(char *s)
 {
   if (!ignore) {
-    fprintf(stderr, "jas: line %d ( %s )\n", line, s);
+    if (sroff_output) {
+      sroff_diagnostic(line);
+      fprintf(stderr, "%s\n", s);
+    } else {
+      fprintf(stderr, "jas: line %d ( %s )\n", line, s);
+    }
     ignore = 1;
   }
   sawerror = 1;
@@ -77,8 +82,14 @@ VOID Yline(void) {
 }
 
 int yyparse(void) {
+  if (sroff_output) {
+    line = 1;
+    cursym = NULL;
+  }
   token = yylex();
   while (token) {
+    if (sroff_output)
+      sroff_position(line, newdot);
     Yline();
     dot.value = newdot;
   }
@@ -460,10 +471,20 @@ OPERAND *Yoperand(void) {
   register OPERAND *op;
   register int reg, inx;
   volatile int short_abs = 0;
+#ifdef MINIX
+  int long_abs = 0;
+#endif
 
   EXPR val;
 
   op = ALLO(OPERAND);
+#ifdef MINIX
+  /* The SROFF frontend prefixes forced long absolute operands with ':'. */
+  if (sroff_output && token == COLON) {
+    long_abs = 1;
+    token = yylex();
+  }
+#endif
   switch (token) {
   case SREG:
     op->mode = yylval.val;
@@ -542,7 +563,7 @@ OPERAND *Yoperand(void) {
     funny_state = -1;
     if (token != LP) {
 #ifdef MINIX
-      if (short_abs || (val.psym == NULL && val.value >= -32768 && val.value <= 32767))
+      if (!long_abs && (short_abs || (val.psym == NULL && val.value >= -32768 && val.value <= 32767)))
         op->mode = O_SABS;
       else
         op->mode = O_ABS;
