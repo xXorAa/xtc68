@@ -822,6 +822,11 @@ EXPR Yfactor(void) {
     val.psym = (SYM *)NULL;
     val.value = yylval.val;
     break;
+  case STAR:
+    funny_state = -1;
+    val.psym = (SYM *)NULL;
+    val.value = newdot;
+    break;
   case NAME:
     funny_state = -1;
     if (yylval.sym->flags & EQUATED) {
